@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏡 FamilyHub
 
-## Getting Started
+App web per la gestione familiare condivisa. Responsive, mobile-first, con notifiche Telegram.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** + TypeScript + Tailwind CSS
+- **Supabase** (PostgreSQL + Auth + Realtime)
+- **Telegram Bot API** per notifiche
+- **Vercel** per deploy + cron jobs
+- **PWA** installabile da home screen
+
+## Funzionalità
+
+- 📅 **Calendario condiviso** — appuntamenti, ricorrenze, promemoria
+- 🛒 **Lista della spesa** — categorie con colori/icone, ordinamento per supermercato
+- ✅ **Cose da fare** — categorie, scadenze, archivio completati
+- 🍽️ **Ristoranti** — nome, link Maps, note, visitato/da visitare
+- ✈️ **Viaggi** — posti da visitare con link Maps
+- 👨‍🍳 **Ricette** — link a Instagram / Giallo Zafferano
+- 🤖 **Notifiche Telegram** — promemoria automatici
+
+## Setup
+
+### 1. Supabase
+
+1. Crea un nuovo progetto su [supabase.com](https://supabase.com)
+2. Vai su **SQL Editor** ed esegui il file `supabase/migrations/001_initial_schema.sql`
+3. In **Settings > API**, copia:
+   - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
+   - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`
+4. In **Authentication > URL Configuration**, aggiungi il redirect URL:
+   - `https://tuodominio.vercel.app/auth/callback`
+   - `http://localhost:3000/auth/callback` (per dev)
+
+### 2. Telegram Bot
+
+1. Parla con [@BotFather](https://t.me/BotFather) su Telegram
+2. Invia `/newbot` e segui le istruzioni
+3. Copia il token → `TELEGRAM_BOT_TOKEN`
+4. Dopo il deploy, configura il webhook:
+   ```
+   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://tuodominio.vercel.app/api/telegram/webhook
+   ```
+
+### 3. Variabili di ambiente
+
+Copia `.env.local.example` in `.env.local` e compila:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Sviluppo locale
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Deploy su Vercel
 
-## Learn More
+```bash
+npx vercel
+```
 
-To learn more about Next.js, take a look at the following resources:
+Aggiungi le variabili di ambiente nel dashboard Vercel, inclusa `CRON_SECRET` (genera una stringa random).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 6. Collegamento Telegram
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Cerca il bot su Telegram
+2. Invia `/start`
+3. Invia `/email tuaemail@esempio.com`
+4. Riceverai conferma del collegamento
 
-## Deploy on Vercel
+## Struttura
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/           # Pages (App Router)
+├── components/    # Componenti React
+├── lib/           # Supabase client, Telegram, types
+└── hooks/         # Custom React hooks
+```
