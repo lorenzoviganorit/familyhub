@@ -22,15 +22,19 @@ App web per la gestione familiare condivisa. Responsive, mobile-first, con notif
 
 ## Setup
 
-### 1. Supabase
+### 1. Supabase (schema dedicato su progetto esistente)
 
-1. Crea un nuovo progetto su [supabase.com](https://supabase.com)
+> ⚠️ Questo progetto usa lo schema `familyhub` (non `public`) per coesistere con altri progetti sullo stesso database Supabase.
+
+1. Apri il tuo progetto Supabase esistente
 2. Vai su **SQL Editor** ed esegui il file `supabase/migrations/001_initial_schema.sql`
-3. In **Settings > API**, copia:
+   - Crea lo schema `familyhub` con tutte le tabelle, RLS e dati iniziali
+3. **Esponi lo schema custom via API** — vai su **Settings > API > Exposed schemas** e aggiungi `familyhub` alla lista (accanto a `public`)
+4. In **Settings > API**, copia:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
    - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`
-4. In **Authentication > URL Configuration**, aggiungi il redirect URL:
+5. In **Authentication > URL Configuration**, aggiungi il redirect URL:
    - `https://tuodominio.vercel.app/auth/callback`
    - `http://localhost:3000/auth/callback` (per dev)
 
