@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
 import './globals.css';
-import BottomNav from '@/components/layout/BottomNav';
-import Header from '@/components/layout/Header';
+import AppShell from '@/components/layout/AppShell';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -36,9 +35,7 @@ export default function RootLayout({
   return (
     <html lang="it" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-orange-50 font-[family-name:var(--font-geist-sans)]">
-        <Header />
-        {children}
-        <BottomNav />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
